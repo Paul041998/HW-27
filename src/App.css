@@ -1,0 +1,269 @@
+:root {
+  --primary-color: #6366f1;
+  --primary-hover: #4f46e5;
+  --bg-gradient: linear-gradient(135deg, #f6f8ff 0%, #e8eafd 100%);
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --shadow-sm: 0 2px 8px rgba(99, 102, 241, 0.12);
+  --shadow-md: 0 8px 24px rgba(99, 102, 241, 0.15);
+  --shadow-lg: 0 12px 32px rgba(99, 102, 241, 0.2);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  background: var(--bg-gradient);
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", "Segoe UI", "Roboto", sans-serif;
+  color: #1f2937;
+  transition: var(--transition);
+}
+
+.app {
+  max-width: 700px;
+  margin: 40px auto;
+  background: var(--card-bg);
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+}
+
+.app:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+header {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+header a {
+  border: none;
+  background: var(--primary-color);
+  color: #fff;
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition);
+  letter-spacing: 0.5px;
+  font-size: 0.95rem;
+  position: relative;
+  overflow: hidden;
+}
+
+header a.active {
+  background: var(--primary-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+header a:hover {
+  background: var(--primary-hover);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+
+.contact-list h2,
+.add-form h2 {
+  text-align: center;
+  color: var(--primary-color);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 28px;
+  font-size: 1.75rem;
+}
+
+.empty {
+  text-align: center;
+  color: #6b7280;
+  font-style: italic;
+  font-size: 1rem;
+  padding: 32px;
+  background: rgba(99, 102, 241, 0.05);
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+}
+
+.card-container {
+  display: grid;
+  gap: 16px;
+  perspective: 1000px;
+}
+
+.contact-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(99, 102, 241, 0.1);
+  animation: slideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) rotateX(-10deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+  }
+}
+
+.contact-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+.contact-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--primary-color);
+  transition: var(--transition);
+}
+
+.contact-card:hover::before {
+  width: 6px;
+}
+
+.contact-card h3 {
+  margin: 0;
+  color: #1f2937;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.contact-card p {
+  margin: 2px 0 0 0;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.delete-btn {
+  background: #555879;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.delete-btn:hover {
+  background: #3c3e61;
+  transform: scale(1.05);
+}
+
+.add-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.add-form input {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #98a1bc;
+  background: #ffffffb8;
+  color: #333;
+  font-size: 1rem;
+  transition: all 0.25s ease;
+}
+
+.add-form input:focus {
+  outline: none;
+  border-color: #555879;
+  box-shadow: 0 0 0 3px rgba(85, 88, 121, 0.2);
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.buttons button {
+  flex: 1;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 0;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.buttons button:hover {
+  background: #3c3e61;
+  color: #fff;
+}
+
+.buttons .save {
+  background: #555879;
+  color: white;
+}
+
+.buttons .save:hover {
+  background: #3c3e61;
+  transform: translateY(-2px);
+}
+
+.buttons .cancel {
+  background: #ded3c4;
+  color: #333;
+}
+
+.buttons .cancel:hover {
+  background: #3c3e61;
+}
+
+.app.light {
+  background: var(--bg-gradient);
+  color: #1f2937;
+}
+
+ 
+.app.dark {
+  background: #1f1f2e;  
+  color: #f4f4f4;  
+}
+
+.app.dark .contact-card {
+  background: #b1bbdd;  
+  color: #f4f4f4;  
+  border-color: #444;  
+}
+
+.app.dark .delete-btn,
+.app.dark .buttons .save {
+  background: #555879;
+  color: #fff;
+}
+
+.app.dark .buttons .cancel {
+  background: #888;
+  color: #fff;
+}
+
+.app.dark input {
+  background: #c2c3cd;
+  color: #f4f4f4;
+  border-color: #555;
+}
+
+
